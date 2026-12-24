@@ -6,14 +6,14 @@
 2. **Метод ветвей и границ**    — точный поиск с оценкой по минимальному остовному дереву.
 3. **Комбинированный алгоритм** — жадное построение, локальное улучшение, имитация отжига и повторное улучшение. Оптимальность не гарантируется.
 
-## Сборка и запуск в Windows
+## Сборка и запуск в Linux (Bash)
 
-Нужны CMake 3.16 или новее, GCC и `mingw32-make` в `PATH`. В PowerShell из корня проекта выполните:
+Для сборки нужны GCC, Make и CMake версии 3.16 или новее. Выполните команды в Bash из корня проекта:
 
-```powershell
-cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
-.\short_ham_path.exe
+./short_ham_path
 ```
 
 Пример ввода: количество городов, их номера, затем номера алгоритмов.
@@ -30,10 +30,11 @@ cmake --build build
 
 После основной сборки:
 
-```powershell
-gcc -std=c11 -O2 statistics.c console.c graph_loader.c build/libtsp.a -o statistics.exe -lm
-gcc -std=c11 -O2 convert_matrix.c -o convert_matrix.exe -lm
+```bash
+gcc -std=c11 -O2 statistics.c console.c graph_loader.c build/libtsp.a -o statistics -lm
+gcc -std=c11 -O2 convert_matrix.c -o convert_matrix -lm
 ```
 
-`statistics.exe`     выводит длину пути и медиану времени за пять запусков. 
-`convert_matrix.exe` перезаписывает `matrix_44.txt` данными из `ors_matrix.csv`. Для обычного запуска матрица уже готова.
+`./statistics` выводит длину пути и медиану времени за пять запусков.
+
+`./convert_matrix` перезаписывает `matrix_44.txt` данными из `ors_matrix.csv`. Для обычного запуска матрица уже готова.
