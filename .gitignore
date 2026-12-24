@@ -1,0 +1,25 @@
+# Результаты сборки
+build/
+cmake-build-*/
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.d
+*.pdb
+
+# Локальные файлы CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CMakeUserPresets.json
+/Makefile
+
+# Настройки редакторов и системные файлы
+.vscode/
+.idea/
+.vs/
+Thumbs.db
+Desktop.ini
+.DS_Store
